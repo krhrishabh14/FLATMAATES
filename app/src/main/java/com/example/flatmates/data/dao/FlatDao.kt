@@ -62,6 +62,12 @@ interface FlatDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertChatMessage(message: ChatMessageEntity)
 
+    @Update
+    suspend fun updateChatMessage(message: ChatMessageEntity)
+
+    @Query("DELETE FROM chat_messages WHERE id = :messageId")
+    suspend fun deleteChatMessage(messageId: String)
+
     // Meals
     @Query("SELECT * FROM meal_options WHERE flatId = :flatId")
     fun getMealsForFlat(flatId: String): Flow<List<MealOptionEntity>>

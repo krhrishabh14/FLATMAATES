@@ -35,9 +35,22 @@ fun ChoresScreen(
     onDeleteChore: (String) -> Unit
 ) {
     var showAddDialog by remember { mutableStateOf(false) }
+    var selectedFilter by remember { mutableStateOf("All") } // "All", "Pending", "Completed", "Mine"
 
     // Leaderboard sorted by Karma
     val sortedMembers = members.sortedByDescending { it.karmaPoints }
+
+    val filteredChores = chores.filter { chore ->
+        when (selectedFilter) {
+            "Pending" -> !chore.isCompleted
+            "Completed" -> chore.isCompleted
+            "Mine" -> chore.assignedMemberId == activeMember?.id
+            else -> true
+        }
+    }
+
+    val completedCount = chores.count { it.isCompleted }
+    val pendingCount = chores.count { !it.isCompleted }
 
     Scaffold(
         floatingActionButton = {
@@ -103,16 +116,69 @@ fun ChoresScreen(
                 }
             }
 
+            // Summary Stats Row
             item {
-                Text("Household Task Matrix", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Card(
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFFFDF2F8))
+                    ) {
+                        Column(modifier = Modifier.padding(12.dp)) {
+                            Text("Pending", fontSize = 11.sp, color = Color.Gray)
+                            Text("$pendingCount Tasks", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFFDB2777))
+                        }
+                    }
+                    Card(
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFFECFDF5))
+                    ) {
+                        Column(modifier = Modifier.padding(12.dp)) {
+                            Text("Completed", fontSize = 11.sp, color = Color.Gray)
+                            Text("$completedCount Tasks", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF059669))
+                        }
+                    }
+                }
             }
 
-            if (chores.isEmpty()) {
+            // Filter Chips
+            item {
+                Column {
+                    Text("Household Chores Matrix", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("All", "Pending", "Completed", "Mine").forEach { filter ->
+                            FilterChip(
+                                selected = selectedFilter == filter,
+                                onClick = { selectedFilter = filter },
+                                label = { Text(filter, fontSize = 12.sp, fontWeight = FontWeight.Bold) }
+                            )
+                        }
+                    }
+                }
+            }
+
+            if (filteredChores.isEmpty()) {
                 item {
-                    Text("No chores created yet.", color = Color.Gray)
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(32.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(Icons.Default.CleaningServices, contentDescription = null, modifier = Modifier.size(44.dp), tint = Color.Gray)
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text("No chores match '$selectedFilter' filter.", color = Color.Gray, fontSize = 13.sp)
+                        }
+                    }
                 }
             } else {
-                items(chores, key = { it.id }) { chore ->
+                items(filteredChores, key = { it.id }) { chore ->
                     ChoreItemCard(
                         chore = chore,
                         onToggle = { onToggleChore(chore) },
@@ -153,6 +219,17 @@ fun ChoresScreen(
                         }
                     }
 
+                    Text("Frequency:", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf("Daily", "Weekly", "Bi-weekly").forEach { freq ->
+                            FilterChip(
+                                selected = frequency == freq,
+                                onClick = { frequency = freq },
+                                label = { Text(freq, fontSize = 11.sp) }
+                            )
+                        }
+                    }
+
                     OutlinedTextField(
                         value = ptsText,
                         onValueChange = { ptsText = it },
@@ -164,10 +241,10 @@ fun ChoresScreen(
             confirmButton = {
                 Button(
                     onClick = {
-                        val assignee = members.firstOrNull() ?: return@Button
-                        val pts = ptsText.toIntOrNull() ?: 10
+                        val assignee = selectedAssignee ?: members.firstOrNull() ?: return@Button
+                        val pts = ptsText.toIntOrNull() ?: 15
                         if (title.isNotBlank()) {
-                            onAddChore(title.trim(), assignee.id, assignee.name, "Weekly", pts)
+                            onAddChore(title.trim(), assignee.id, assignee.name, frequency, pts)
                             showAddDialog = false
                         }
                     },
@@ -235,6 +312,10 @@ fun ChoreItemCard(
                 IconButton(onClick = onNudge) {
                     Icon(Icons.Default.NotificationsActive, contentDescription = "Nudge", tint = Color(0xFFEC4899))
                 }
+            }
+
+            IconButton(onClick = onDelete) {
+                Icon(Icons.Default.DeleteOutline, contentDescription = "Delete", tint = Color.Gray, modifier = Modifier.size(20.dp))
             }
         }
     }

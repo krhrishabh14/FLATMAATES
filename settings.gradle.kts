@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Flatmaates"
+rootProject.name = "Flat Mates"
 
 include(":app")

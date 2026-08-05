@@ -21,7 +21,8 @@ data class MemberEntity(
     val avatarSymbol: String = "👤",
     val upiId: String = "",
     val phone: String = "",
-    val karmaPoints: Int = 0
+    val karmaPoints: Int = 0,
+    val email: String = ""
 )
 
 @Entity(tableName = "expenses")

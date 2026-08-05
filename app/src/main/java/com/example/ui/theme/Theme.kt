@@ -8,41 +8,47 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFF818CF8),
-    onPrimary = Color(0xFF1E1B4B),
-    primaryContainer = Color(0xFF3730A3),
-    onPrimaryContainer = Color(0xFFE0E7FF),
-    secondary = Color(0xFF2DD4BF),
-    onSecondary = Color(0xFF003732),
-    secondaryContainer = Color(0xFF0D9488),
-    onSecondaryContainer = Color(0xFFCCFBF1),
-    background = SlateBackground,
-    surface = SlateSurface,
-    surfaceVariant = SlateCard,
-    onBackground = Color(0xFFF8FAFC),
-    onSurface = Color(0xFFF8FAFC),
-    onSurfaceVariant = Color(0xFFCBD5E1)
+    primary = PaletteOat,
+    onPrimary = PaletteCharcoal,
+    primaryContainer = PaletteMocha,
+    onPrimaryContainer = PaletteMilk,
+    secondary = PaletteTaupe,
+    onSecondary = PaletteCharcoal,
+    secondaryContainer = PaletteMocha,
+    onSecondaryContainer = PaletteOat,
+    tertiary = PaletteMilk,
+    onTertiary = PaletteCharcoal,
+    background = DarkBackground,
+    surface = DarkSurface,
+    surfaceVariant = DarkSurfaceVariant,
+    onBackground = PaletteMilk,
+    onSurface = PaletteMilk,
+    onSurfaceVariant = PaletteOat,
+    outline = PaletteTaupe
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = IndigoPrimary,
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFFEEF2FF),
-    onPrimaryContainer = IndigoDark,
-    secondary = TealAccent,
-    onSecondary = Color.White,
-    secondaryContainer = TealLight,
-    onSecondaryContainer = Color(0xFF115E59),
+    primary = PaletteMocha,
+    onPrimary = PaletteMilk,
+    primaryContainer = PaletteOat,
+    onPrimaryContainer = PaletteCharcoal,
+    secondary = PaletteTaupe,
+    onSecondary = PaletteMilk,
+    secondaryContainer = PaletteOat,
+    onSecondaryContainer = PaletteMocha,
+    tertiary = PaletteCharcoal,
+    onTertiary = PaletteMilk,
     background = LightBackground,
     surface = LightSurface,
-    surfaceVariant = LightCard,
-    onBackground = Color(0xFF0F172A),
-    onSurface = Color(0xFF0F172A),
-    onSurfaceVariant = Color(0xFF475569)
+    surfaceVariant = LightSurfaceVariant,
+    onBackground = PaletteCharcoal,
+    onSurface = PaletteCharcoal,
+    onSurfaceVariant = PaletteMocha,
+    outline = PaletteTaupe
 )
 
 @Composable
-fun FlatmaatesTheme(
+fun FlatMatesTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = false, // Keep signature theme consistent
     content: @Composable () -> Unit

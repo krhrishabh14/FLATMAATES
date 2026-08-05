@@ -12,11 +12,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.flatmates.ui.components.MemberAvatar
 import com.example.flatmates.ui.screens.*
@@ -40,21 +43,62 @@ fun MainAppContainer(
     val chores by viewModel.chores.collectAsStateWithLifecycle()
     val bills by viewModel.bills.collectAsStateWithLifecycle()
     val loginError by viewModel.loginErrorMessage.collectAsStateWithLifecycle()
+    val isDarkThemeState by viewModel.isDarkTheme.collectAsStateWithLifecycle()
+    val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
+    val isCurrentDark = isDarkThemeState ?: systemDark
 
     var currentScreen by remember { mutableStateOf("dashboard") }
     var showMemberSwitchMenu by remember { mutableStateOf(false) }
-    var showLoginModal by remember { mutableStateOf(false) }
+    var isAuthenticated by remember { mutableStateOf(false) }
+
+    if (!isAuthenticated) {
+        AuthScreen(
+            members = members,
+            errorMessage = loginError,
+            isDarkTheme = isCurrentDark,
+            onToggleTheme = { viewModel.toggleTheme(it) },
+            onSignIn = { user, pass, memberId ->
+                viewModel.signInUser(user, pass, memberId) {
+                    isAuthenticated = true
+                }
+            },
+            onSignUp = { name, email, phone, pass, flatName, flatCode, flatNo, isNew, avatar, role ->
+                viewModel.signUpUser(name, email, phone, pass, flatName, flatCode, flatNo, isNew, avatar, role) {
+                    isAuthenticated = true
+                }
+            }
+        )
+        return
+    }
 
     Scaffold(
         topBar = {
             TopAppBar(
+                navigationIcon = {
+                    Surface(
+                        modifier = Modifier
+                            .padding(start = 12.dp)
+                            .size(36.dp)
+                            .clip(CircleShape),
+                        color = Color(0xFF0A0A0A)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                androidx.compose.ui.res.painterResource(id = com.example.R.drawable.ic_flatmates_logo_vector),
+                                contentDescription = "Flatmates Logo",
+                                modifier = Modifier.size(26.dp),
+                                tint = Color.Unspecified
+                            )
+                        }
+                    }
+                },
                 title = {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Text(
-                            text = flat?.name ?: "Flatmaates",
+                            text = flat?.name ?: "Flat Mates",
                             fontWeight = FontWeight.Bold,
                             fontSize = 18.sp,
                             maxLines = 1
@@ -74,6 +118,29 @@ fun MainAppContainer(
                     }
                 },
                 actions = {
+                    // Theme Switcher Button
+                    IconButton(
+                        onClick = { viewModel.toggleTheme(!isCurrentDark) },
+                        modifier = Modifier.testTag("top_bar_theme_switcher_btn")
+                    ) {
+                        Icon(
+                            imageVector = if (isCurrentDark) Icons.Default.LightMode else Icons.Default.DarkMode,
+                            contentDescription = if (isCurrentDark) "Switch to Light Mode" else "Switch to Dark Mode",
+                            tint = if (isCurrentDark) Color(0xFFFFB74D) else MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+
+                    IconButton(
+                        onClick = { currentScreen = "analytics" },
+                        modifier = Modifier.testTag("top_bar_analytics_btn")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.PieChart,
+                            contentDescription = "Analytics & Charts",
+                            tint = if (currentScreen == "analytics") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+
                     // Profile Switcher Chip
                     Box {
                         Surface(
@@ -128,10 +195,51 @@ fun MainAppContainer(
                             }
                             HorizontalDivider()
                             DropdownMenuItem(
-                                text = { Text("🔑 Switch / Join Flat") },
+                                text = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(
+                                            imageVector = if (isCurrentDark) Icons.Default.LightMode else Icons.Default.DarkMode,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp),
+                                            tint = MaterialTheme.colorScheme.primary
+                                        )
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text(
+                                            text = if (isCurrentDark) "☀️ Switch to Light Theme" else "🌙 Switch to Dark Theme",
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                },
+                                onClick = {
+                                    viewModel.toggleTheme(!isCurrentDark)
+                                    showMemberSwitchMenu = false
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(Icons.Default.AccountCircle, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text("👤 View Roommate Profile", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                                    }
+                                },
                                 onClick = {
                                     showMemberSwitchMenu = false
-                                    showLoginModal = true
+                                    currentScreen = "profile"
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(Icons.Default.ExitToApp, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.error)
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text("🚪 Sign Out / Switch Account", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.error)
+                                    }
+                                },
+                                onClick = {
+                                    showMemberSwitchMenu = false
+                                    isAuthenticated = false
                                 }
                             )
                         }
@@ -214,7 +322,13 @@ fun MainAppContainer(
                     activeMember = activeMember,
                     onAddExpense = { title, amt, cat, notes -> viewModel.addExpense(title, amt, cat, notes) },
                     onSettleAll = { viewModel.markAllExpensesSettled() },
-                    onDeleteExpense = { viewModel.deleteExpense(it) }
+                    onDeleteExpense = { viewModel.deleteExpense(it) },
+                    onNavigateToAnalytics = { currentScreen = "analytics" }
+                )
+                "analytics" -> DataVisualizationScreen(
+                    expenses = expenses,
+                    members = members,
+                    onNavigateBack = { currentScreen = "dashboard" }
                 )
                 "shopping" -> ShoppingScreen(
                     shoppingItems = shoppingItems,
@@ -242,7 +356,9 @@ fun MainAppContainer(
                 "chat" -> ChatScreen(
                     messages = chatMessages,
                     activeMember = activeMember,
-                    onSendMessage = { txt, ann -> viewModel.sendChatMessage(txt, ann) }
+                    onSendMessage = { txt, ann -> viewModel.sendChatMessage(txt, ann) },
+                    onTogglePin = { viewModel.togglePinChatMessage(it) },
+                    onDeleteMessage = { viewModel.deleteChatMessage(it) }
                 )
                 "members" -> MembersScreen(
                     flat = flat,
@@ -258,21 +374,23 @@ fun MainAppContainer(
                     onTogglePaid = { viewModel.toggleBillPaid(it) },
                     onDeleteBill = { viewModel.deleteBill(it) }
                 )
+                "profile" -> UserProfileScreen(
+                    activeMember = activeMember,
+                    members = members,
+                    chores = chores,
+                    expenses = expenses,
+                    shoppingItems = shoppingItems,
+                    meals = meals,
+                    chatMessages = chatMessages,
+                    memberBalances = memberBalances,
+                    settlements = settlements,
+                    isDarkTheme = isCurrentDark,
+                    onToggleTheme = { viewModel.toggleTheme(it) },
+                    onToggleChore = { viewModel.toggleChoreCompletion(it) },
+                    onSelectMember = { memberId -> viewModel.setCurrentMember(memberId) },
+                    onSettleUp = { currentScreen = "expenses" }
+                )
             }
-        }
-    }
-
-    if (showLoginModal) {
-        ModalBottomSheet(onDismissRequest = { showLoginModal = false }) {
-            LoginFlatScreen(
-                errorMessage = loginError,
-                onJoinOrCreate = { name, code, isNew ->
-                    viewModel.joinOrCreateFlat(name, code, isNew)
-                    if (loginError == null) {
-                        showLoginModal = false
-                    }
-                }
-            )
         }
     }
 }

@@ -168,6 +168,12 @@ fun DashboardScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 item {
+                    QuickActionChip("My Profile", Icons.Default.Person, Color(0xFF6366F1)) { onNavigateTo("profile") }
+                }
+                item {
+                    QuickActionChip("Analytics", Icons.Default.PieChart, Color(0xFF0284C7)) { onNavigateTo("analytics") }
+                }
+                item {
                     QuickActionChip("Expenses", Icons.Default.AccountBalanceWallet, Color(0xFF4F46E5)) { onNavigateTo("expenses") }
                 }
                 item {

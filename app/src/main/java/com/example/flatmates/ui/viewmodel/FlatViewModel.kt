@@ -33,6 +33,13 @@ class FlatViewModel(application: Application) : AndroidViewModel(application) {
     private val _loginErrorMessage = MutableStateFlow<String?>(null)
     val loginErrorMessage: StateFlow<String?> = _loginErrorMessage.asStateFlow()
 
+    private val _isDarkTheme = MutableStateFlow<Boolean?>(null)
+    val isDarkTheme: StateFlow<Boolean?> = _isDarkTheme.asStateFlow()
+
+    fun toggleTheme(isDark: Boolean) {
+        _isDarkTheme.value = isDark
+    }
+
     val currentFlat: StateFlow<FlatEntity?>
     val members: StateFlow<List<MemberEntity>>
     val expenses: StateFlow<List<ExpenseEntity>>
@@ -176,7 +183,7 @@ class FlatViewModel(application: Application) : AndroidViewModel(application) {
                     flatId = newFlat.id,
                     name = "Admin Flatmate",
                     role = "Admin",
-                    avatarColorHex = "#38BDF8",
+                    avatarColorHex = "#685D54",
                     avatarSymbol = "👑"
                 )
                 repository.insertMember(adminMember)
@@ -189,6 +196,87 @@ class FlatViewModel(application: Application) : AndroidViewModel(application) {
                     _loginErrorMessage.value = "Flat not found! Check Name & Flat Code."
                 }
             }
+        }
+    }
+
+    fun signInUser(emailOrUser: String, pass: String, memberId: String?, onSuccess: () -> Unit) {
+        viewModelScope.launch {
+            _loginErrorMessage.value = null
+            if (memberId != null) {
+                _currentMemberId.value = memberId
+                onSuccess()
+                return@launch
+            }
+            // Match against existing members by name/email
+            val currentMembers = members.value
+            val matched = currentMembers.find {
+                it.name.equals(emailOrUser, ignoreCase = true) || it.name.startsWith(emailOrUser, ignoreCase = true)
+            }
+            if (matched != null) {
+                _currentMemberId.value = matched.id
+                onSuccess()
+            } else if (currentMembers.isNotEmpty()) {
+                // If no exact match, sign in as first member (or create match)
+                _currentMemberId.value = currentMembers.first().id
+                onSuccess()
+            } else {
+                _loginErrorMessage.value = "No account found. Please sign up."
+            }
+        }
+    }
+
+    fun signUpUser(
+        name: String,
+        email: String,
+        phone: String,
+        pass: String,
+        flatName: String,
+        flatCode: String,
+        flatNo: String,
+        isCreatingFlat: Boolean,
+        avatarSymbol: String,
+        role: String,
+        onSuccess: () -> Unit
+    ) {
+        viewModelScope.launch {
+            _loginErrorMessage.value = null
+            if (isCreatingFlat) {
+                val fullFlatName = if (flatNo.isNotBlank()) "${flatName.trim()} (${flatNo.trim()})" else flatName.trim()
+                val codeToUse = if (flatCode.isNotBlank()) flatCode.trim().uppercase() else "FLAT-${(100..999).random()}"
+                val newFlat = repository.createFlat(
+                    if (fullFlatName.isBlank()) "Sunshine Flat" else fullFlatName,
+                    codeToUse
+                )
+                _currentFlatId.value = newFlat.id
+            } else {
+                val existing = repository.findFlatByNameAndCode(flatName.trim(), flatCode.trim().uppercase())
+                if (existing != null) {
+                    _currentFlatId.value = existing.id
+                } else {
+                    val codeToUse = if (flatCode.isNotBlank()) flatCode.trim().uppercase() else "FLAT-101"
+                    val newFlat = repository.createFlat(
+                        if (flatName.isBlank()) "Shared Flat (${codeToUse})" else flatName.trim(),
+                        codeToUse
+                    )
+                    _currentFlatId.value = newFlat.id
+                }
+            }
+
+            // Create new member entity
+            val newMember = MemberEntity(
+                id = UUID.randomUUID().toString(),
+                flatId = _currentFlatId.value,
+                name = name,
+                role = role,
+                avatarColorHex = "#A39382",
+                avatarSymbol = avatarSymbol,
+                upiId = "$name@upi".lowercase().replace(" ", ""),
+                phone = phone,
+                email = email
+            )
+            repository.insertMember(newMember)
+            _currentMemberId.value = newMember.id
+            onSuccess()
         }
     }
 
@@ -314,6 +402,19 @@ class FlatViewModel(application: Application) : AndroidViewModel(application) {
                 )
                 repository.insertChatMessage(msg)
             }
+        }
+    }
+
+    fun togglePinChatMessage(message: ChatMessageEntity) {
+        viewModelScope.launch {
+            val updated = message.copy(isAnnouncement = !message.isAnnouncement)
+            repository.updateChatMessage(updated)
+        }
+    }
+
+    fun deleteChatMessage(messageId: String) {
+        viewModelScope.launch {
+            repository.deleteChatMessage(messageId)
         }
     }
 

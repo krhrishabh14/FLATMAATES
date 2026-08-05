@@ -1,5 +1,5 @@
 {
-  "name": "Flatmaates",
+  "name": "Flat Mates",
   "description": "Comprehensive flatmate management app for shared expenses, chores, meals, chat, and bills.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

@@ -5,9 +5,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import com.example.flatmates.ui.MainAppContainer
 import com.example.flatmates.ui.viewmodel.FlatViewModel
-import com.example.ui.theme.FlatmaatesTheme
+import com.example.ui.theme.FlatMatesTheme
 
 class MainActivity : ComponentActivity() {
 
@@ -17,7 +20,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            FlatmaatesTheme {
+            val isDarkState by flatViewModel.isDarkTheme.collectAsState()
+            val systemDark = isSystemInDarkTheme()
+            val useDark = isDarkState ?: systemDark
+
+            FlatMatesTheme(darkTheme = useDark) {
                 MainAppContainer(viewModel = flatViewModel)
             }
         }

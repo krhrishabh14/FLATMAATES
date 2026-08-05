@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer Single Golden Circular Ring -->
+    <path
+        android:strokeColor="#FFB74D"
+        android:strokeWidth="3.6"
+        android:fillColor="#00000000"
+        android:pathData="M 54,26 A 28,28 0 1,0 54,82 A 28,28 0 1,0 54,26 Z" />
+
+    <!-- Golden Keyhole Body -->
+    <path
+        android:fillColor="#FFB74D"
+        android:pathData="M 54,38 C 48.48,38 44,42.48 44,48 C 44,50.8 45.1,53.3 46.9,55.1 L 44.5,66 C 44.1,67.8 45.5,69.5 47.3,69.5 H 60.7 C 62.5,69.5 63.9,67.8 63.5,66 L 61.1,55.1 C 62.9,53.3 64,50.8 64,48 C 64,42.48 59.52,38 54,38 Z" />
+
+    <!-- Inner Dark Keyhole Cutout -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M 54,43 C 51.8,43 50,44.8 50,47 C 50,48.2 50.6,49.3 51.5,50 L 50.2,59 C 50,59.8 50.6,60.5 51.4,60.5 H 56.6 C 57.4,60.5 58,59.8 57.8,59 L 56.5,50 C 57.4,49.3 58,48.2 58,47 C 58,44.8 56.2,43 54,43 Z" />
+
+</vector>

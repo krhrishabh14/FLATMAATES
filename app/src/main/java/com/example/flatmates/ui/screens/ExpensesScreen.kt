@@ -36,7 +36,8 @@ fun ExpensesScreen(
     activeMember: MemberEntity?,
     onAddExpense: (String, Double, String, String) -> Unit,
     onSettleAll: () -> Unit,
-    onDeleteExpense: (String) -> Unit
+    onDeleteExpense: (String) -> Unit,
+    onNavigateToAnalytics: (() -> Unit)? = null
 ) {
     var selectedCategoryFilter by remember { mutableStateOf("All") }
     var showAddDialog by remember { mutableStateOf(false) }
@@ -89,14 +90,27 @@ fun ExpensesScreen(
                                 Text(formatCurrency(totalAmount), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                             }
 
-                            Button(
-                                onClick = { showSettlementSheet = true },
-                                modifier = Modifier.testTag("settle_up_btn"),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF059669))
-                            ) {
-                                Icon(Icons.Default.Handshake, contentDescription = "Settle Up", modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text("Settle Up", fontSize = 13.sp)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                if (onNavigateToAnalytics != null) {
+                                    OutlinedButton(
+                                        onClick = onNavigateToAnalytics,
+                                        modifier = Modifier.testTag("open_analytics_btn")
+                                    ) {
+                                        Icon(Icons.Default.PieChart, contentDescription = "Analytics", modifier = Modifier.size(16.dp))
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Text("Analytics", fontSize = 13.sp)
+                                    }
+                                }
+
+                                Button(
+                                    onClick = { showSettlementSheet = true },
+                                    modifier = Modifier.testTag("settle_up_btn"),
+                                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF059669))
+                                ) {
+                                    Icon(Icons.Default.Handshake, contentDescription = "Settle Up", modifier = Modifier.size(16.dp))
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text("Settle Up", fontSize = 13.sp)
+                                }
                             }
                         }
 

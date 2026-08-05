@@ -41,6 +41,8 @@ class FlatRepository(private val dao: FlatDao) {
     // Chat
     fun getChatMessages(flatId: String): Flow<List<ChatMessageEntity>> = dao.getChatMessagesForFlat(flatId)
     suspend fun insertChatMessage(message: ChatMessageEntity) = dao.insertChatMessage(message)
+    suspend fun updateChatMessage(message: ChatMessageEntity) = dao.updateChatMessage(message)
+    suspend fun deleteChatMessage(messageId: String) = dao.deleteChatMessage(messageId)
 
     // Meals
     fun getMeals(flatId: String): Flow<List<MealOptionEntity>> = dao.getMealsForFlat(flatId)
@@ -79,12 +81,26 @@ class FlatRepository(private val dao: FlatDao) {
         dao.insertMember(m3)
         dao.insertMember(m4)
 
-        // Expenses
+        // Expenses (Current and Previous Months)
+        val oneDay = 86400000L * 30L
         dao.insertExpense(ExpenseEntity("e1", flatId, "Monthly House Rent", 1600.0, "Rent", "m1", "Alex Rivera", System.currentTimeMillis() - 86400000L * 5, false, "Paid to Landlord Mr. Davis", "Split equally ($400/each)"))
-        dao.insertExpense(ExpenseEntity("e2", flatId, "Electricity Bill (July)", 180.0, "Electricity", "m2", "Sam Chen", System.currentTimeMillis() - 86400000L * 3, false, "AC usage high this month", "Split equally ($45/each)"))
+        dao.insertExpense(ExpenseEntity("e2", flatId, "Electricity Bill", 180.0, "Electricity", "m2", "Sam Chen", System.currentTimeMillis() - 86400000L * 3, false, "AC usage high this month", "Split equally ($45/each)"))
         dao.insertExpense(ExpenseEntity("e3", flatId, "High-Speed WiFi Internet", 60.0, "WiFi", "m3", "Jordan Lee", System.currentTimeMillis() - 86400000L * 2, true, "1Gbps fiber plan", "Split equally ($15/each)"))
         dao.insertExpense(ExpenseEntity("e4", flatId, "Living Room Sofa Rent", 75.0, "Furniture", "m4", "Taylor Swift", System.currentTimeMillis() - 86400000L * 1, false, "Monthly furniture subscription", "Split equally ($18.75/each)"))
         dao.insertExpense(ExpenseEntity("e5", flatId, "Weekly Grocery & Spices", 120.0, "Groceries", "m3", "Jordan Lee", System.currentTimeMillis(), false, "Organic veggies & pantry staples", "Split equally ($30/each)"))
+
+        // Historical Month -1
+        dao.insertExpense(ExpenseEntity("e_h1_1", flatId, "Rent (Last Month)", 1600.0, "Rent", "m1", "Alex Rivera", System.currentTimeMillis() - oneDay * 1, true, "Settled rent", "Split equally"))
+        dao.insertExpense(ExpenseEntity("e_h1_2", flatId, "Water & Gas", 95.0, "Water", "m2", "Sam Chen", System.currentTimeMillis() - oneDay * 1 - 86400000L * 2, true, "Utilities", "Split equally"))
+        dao.insertExpense(ExpenseEntity("e_h1_3", flatId, "Groceries & Pantry", 215.0, "Groceries", "m3", "Jordan Lee", System.currentTimeMillis() - oneDay * 1 - 86400000L * 4, true, "Supermarket haul", "Split equally"))
+
+        // Historical Month -2
+        dao.insertExpense(ExpenseEntity("e_h2_1", flatId, "Rent (2 Months Ago)", 1600.0, "Rent", "m1", "Alex Rivera", System.currentTimeMillis() - oneDay * 2, true, "Settled rent", "Split equally"))
+        dao.insertExpense(ExpenseEntity("e_h2_2", flatId, "Electricity & AirCon", 210.0, "Electricity", "m4", "Taylor Swift", System.currentTimeMillis() - oneDay * 2 - 86400000L * 3, true, "Summer power bill", "Split equally"))
+
+        // Historical Month -3
+        dao.insertExpense(ExpenseEntity("e_h3_1", flatId, "Rent (3 Months Ago)", 1600.0, "Rent", "m1", "Alex Rivera", System.currentTimeMillis() - oneDay * 3, true, "Settled rent", "Split equally"))
+        dao.insertExpense(ExpenseEntity("e_h3_2", flatId, "WiFi & Streaming Subscriptions", 85.0, "WiFi", "m3", "Jordan Lee", System.currentTimeMillis() - oneDay * 3 - 86400000L * 5, true, "Monthly broadband", "Split equally"))
 
         // Shopping Items
         dao.insertShoppingItem(ShoppingItemEntity("s1", flatId, "Dishwasher Detergent & Pods", 18.50, "m2", "Sam Chen", category = "Kitchen"))

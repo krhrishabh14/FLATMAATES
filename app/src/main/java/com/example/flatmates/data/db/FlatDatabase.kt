@@ -18,7 +18,7 @@ import com.example.flatmates.data.entity.*
         ChoreEntity::class,
         BillReminderEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class FlatDatabase : RoomDatabase() {
