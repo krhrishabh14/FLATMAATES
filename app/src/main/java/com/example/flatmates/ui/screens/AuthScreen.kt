@@ -375,6 +375,9 @@ fun AuthScreen(
                         )
 
                         // 4. CREATE PASSWORD
+                        val isPassValid = signUpPass.length >= 6
+                        val isPassError = signUpPass.isNotEmpty() && !isPassValid
+
                         OutlinedTextField(
                             value = signUpPass,
                             onValueChange = { signUpPass = it },
@@ -388,6 +391,25 @@ fun AuthScreen(
                                     )
                                 }
                             },
+                            isError = isPassError,
+                            supportingText = {
+                                if (signUpPass.isNotEmpty()) {
+                                    if (!isPassValid) {
+                                        Text(
+                                            text = "Password must be at least 6 characters long",
+                                            color = MaterialTheme.colorScheme.error,
+                                            fontSize = 12.sp
+                                        )
+                                    } else {
+                                        Text(
+                                            text = "✓ Password meets security requirements",
+                                            color = Color(0xFF2E7D32),
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.Medium
+                                        )
+                                    }
+                                }
+                            },
                             visualTransformation = if (signUpPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                             modifier = Modifier
@@ -398,6 +420,8 @@ fun AuthScreen(
                         )
 
                         // 5. CONFIRM YOUR PASSWORD
+                        val isConfirmPassError = signUpConfirmPass.isNotEmpty() && signUpConfirmPass != signUpPass
+
                         OutlinedTextField(
                             value = signUpConfirmPass,
                             onValueChange = { signUpConfirmPass = it },
@@ -409,6 +433,25 @@ fun AuthScreen(
                                         imageVector = if (signUpConfirmPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
                                         contentDescription = "Toggle Password"
                                     )
+                                }
+                            },
+                            isError = isConfirmPassError,
+                            supportingText = {
+                                if (signUpConfirmPass.isNotEmpty()) {
+                                    if (signUpConfirmPass != signUpPass) {
+                                        Text(
+                                            text = "✗ Passwords do not match",
+                                            color = MaterialTheme.colorScheme.error,
+                                            fontSize = 12.sp
+                                        )
+                                    } else {
+                                        Text(
+                                            text = "✓ Passwords match",
+                                            color = Color(0xFF2E7D32),
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.Medium
+                                        )
+                                    }
                                 }
                             },
                             visualTransformation = if (signUpConfirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
@@ -530,6 +573,8 @@ fun AuthScreen(
                                     formError = "Please enter your Phone No."
                                 } else if (signUpPass.isBlank()) {
                                     formError = "Please create a password"
+                                } else if (signUpPass.length < 6) {
+                                    formError = "Password must be at least 6 characters long"
                                 } else if (signUpConfirmPass != signUpPass) {
                                     formError = "Passwords do not match"
                                 } else if (!isCreatingNewFlat && flatCodeInput.isBlank()) {
@@ -563,8 +608,8 @@ fun AuthScreen(
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
-                                    text = if (isCreatingNewFlat) "SIGN UP & SAVE ACCOUNT DATA" else "SIGN UP & JOIN FLAT",
-                                    fontSize = 14.sp,
+                                    text = if (isCreatingNewFlat) "SIGN UP (CREATE FLAT)" else "SIGN UP (JOIN FLAT)",
+                                    fontSize = 15.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onPrimary
                                 )
