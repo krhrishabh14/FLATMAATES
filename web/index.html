@@ -26,7 +26,7 @@
 </head>
 <body>
 <header class="wrap top"><a class="brand" href="#main"><img src="logo.svg" alt="">Flat Mates</a><nav><a href="#inside">What's inside</a><a href="https://github.com/krhrishabh14/FLATMAATES">Code on GitHub</a></nav></header>
-<main id="main"><section class="wrap hero"><div><h1>Share the flat, not the arguments</h1><p>Flat Mates is an Android app that keeps track of who paid, whose turn it is to clean and what's for dinner.</p><div class="actions"><a class="btn " href="mailto:hrishabh@quadengineers.online?subject=Early%20access%3A%20Flat%20Mates">Ask for early access</a></div></div>
+<main id="main"><section class="wrap hero"><div><h1>Share the flat, not the arguments</h1><p>Flat Mates is an Android app that keeps track of who paid, whose turn it is to clean and what's for dinner.</p><div class="actions"><a class="btn" href="https://github.com/krhrishabh14/FLATMAATES/releases/latest/download/flat-mates.apk">Download for Android</a></div></div>
 <form class="calc" onsubmit="return false"><h2>Who owes whom this month?</h2><p class="hint">Type what each person paid. You can change the names too.</p>
 <div class="row"><input type="text" value="Asha" aria-label="Name of flatmate 1" maxlength="20"><input type="number" min="0" step="1" value="6000" inputmode="numeric" aria-label="Amount paid by flatmate 1, in rupees"></div>
 <div class="row"><input type="text" value="Kabir" aria-label="Name of flatmate 2" maxlength="20"><input type="number" min="0" step="1" value="1500" inputmode="numeric" aria-label="Amount paid by flatmate 2, in rupees"></div>
@@ -38,7 +38,7 @@
 <div><h3>Kitchen</h3><p>Suggest meals for the week and vote on tonight's dinner.</p></div>
 <div><h3>Chores</h3><p>Assign jobs and earn karma points for finishing them.</p></div>
 <div><h3>Shopping</h3><p>Keep one list, and split the cost when something is bought.</p></div></div></div></section>
-<section class="status"><div class="wrap"><h2>Still being built</h2><p>Flat Mates isn't on Google Play yet, and the current version saves everything on one phone. Write to us to try an early version.</p></div></section></main>
+<section class="status"><div class="wrap"><h2>Still being built</h2><p>Flat Mates isn't on Google Play yet, and the current version saves everything on one phone. You can install a test version from the download button above, on Android 7.0 or newer.</p></div></section></main>
 <footer><div class="wrap"><span>Flat Mates is part of <a href="https://quadengineers.online">Quad Engineers</a>, Prayagraj</span><a href="mailto:hrishabh@quadengineers.online">hrishabh@quadengineers.online</a></div></footer>
 <script>const rows=[...document.querySelectorAll('.row')],out=document.getElementById('out'),inr=n=>'₹'+n.toLocaleString('en-IN');
 function settle(){const p=rows.map(r=>{const[a,b]=r.querySelectorAll('input');return{n:a.value.trim()||'Someone',v:Math.max(0,Math.round(+b.value||0))}});const t=p.reduce((s,x)=>s+x.v,0),each=Math.floor(t/p.length);let extra=t-each*p.length;p.forEach(x=>{x.b=x.v-each});[...p].sort((a,b)=>b.v-a.v).forEach(x=>{if(extra>0){x.b--;extra--}});
