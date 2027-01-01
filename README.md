@@ -1,44 +1,70 @@
-# FLATMAATES
+<div align="center">
 
-An Android app built with **Kotlin** (100%) to coordinate shared living at a flat—covering **cooking discussions**, **expenses**, and a **chat interface**.
+<img src="web/icon.png" width="96" alt="Flat Mates icon" />
 
-## Overview
+# Flat Mates
 
-- **Purpose:** Manage day-to-day flatmate coordination in one place (meal/cooking discussions, shared expense tracking, and group chat).
-- **Platform:** Android (Gradle / Kotlin DSL setup, theme support, and chat management).
-- **Origin:** Initialized from `google-gemini/aistudio-repository-template`.
+An Android app for shared flats that tracks who paid, whose turn it is to clean and what's for dinner.
 
-## Repository Structure
+**[Website](https://flatmaates.vercel.app)** · [Features](#features) · [Build it](#build-it) · [Ask for early access](mailto:hrishabh@quadengineers.online)
+
+</div>
+
+## Features
+
+- **Expenses:** log purchases, see each balance and settle up in as few payments as possible
+- **Charts:** see where the money went over six months
+- **Bills:** reminders before rent, electricity and WiFi are due
+- **Kitchen:** suggest meals for the week and vote on dinner
+- **Chores:** assign jobs and earn karma points for finishing them
+- **Shopping:** keep one list and split the cost
+- **Chat:** talk to your flatmates in the app
+
+## Status
+
+In development, and not on Google Play yet. The current version saves everything on one phone, so flatmates do not sync between devices.
+
+## Tech stack
+
+- Kotlin with Jetpack Compose
+- Room for on-device storage
+- Gradle with the Kotlin DSL
+- Android 7.0 (API 24) or newer
+
+## Build it
+
+You need a recent version of Android Studio with Android SDK 36.
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/krhrishabh14/FLATMAATES.git
+   cd FLATMAATES
+   ```
+
+2. Create the debug signing key. The build looks for it in the project root, and it is not stored in Git:
+
+   ```bash
+   keytool -genkeypair -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug"
+   ```
+
+3. Copy `.env.example` to `.env`.
+4. Open the folder in Android Studio, let Gradle sync, then run the `app` configuration.
+
+The repository does not include the Gradle wrapper, so build from Android Studio or with your own Gradle install.
+
+## Project layout
 
 ```text
 FLATMAATES/
-├── app/                 # Android application source & resources
-├── assets/              # App assets & metadata
-├── gradle/              # Gradle wrapper configuration
-├── .env.example         # Environment variable template
-├── build.gradle.kts     # Root Gradle build script
-├── gradle.properties    # Gradle properties
-├── metadata.json        # Project / AI Studio metadata
-├── play_store_512.png   # Store listing icon
-├── settings.gradle.kts  # Module configuration
-└── 1024.png             # App artwork
-
+├── app/          Android app
+├── web/          Landing page, deployed to Vercel
+├── gradle/       Dependency versions
+└── .env.example  Settings template
 ```
 
-## Getting Started
+## About
 
-1. Clone the repository:
-```bash
-git clone [https://github.com/krhrishabh14/FLATMAATES.git](https://github.com/krhrishabh14/FLATMAATES.git)
-cd FLATMAATES
+Made by [Hrishabh Kumar](https://github.com/krhrishabh14) as part of [Quad Engineers](https://quadengineers.online).
 
-```
-
-
-2. Copy `.env.example` to `.env` (if used by your build) and configure any required keys.
-3. Open the project in **Android Studio** and let Gradle sync, or build from the CLI with the Gradle wrapper.
-
-## Author
-
-* [Hrishabh Kumar](https://github.com/krhrishabh14) — [FLATMAATES](https://github.com/krhrishabh14/FLATMAATES)
-
+© 2026 Quad Engineers. All rights reserved.
