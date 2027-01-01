@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flat Mates: split bills, chores and meals in a shared flat</title>
+<meta name="description" content="An Android app for shared flats: split expenses, settle up, share chores, vote on dinner and track bills.">
+<meta property="og:title" content="Flat Mates: split bills, chores and meals in a shared flat">
+<meta property="og:description" content="An Android app for shared flats: split expenses, settle up, share chores, vote on dinner and track bills.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E5DED2">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap">
+<style>*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{line-height:1.55;font-size:1.0625rem}img,svg{display:block;max-width:100%}a{color:inherit}button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.wrap{width:min(70rem,100% - 2.5rem);margin-inline:auto}h1,h2,h3{line-height:1.08;text-wrap:balance}p{max-width:62ch}.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.25rem}.brand{display:flex;align-items:center;gap:.65rem;font-weight:700;text-decoration:none}.brand svg,.brand img{width:2.5rem;height:2.5rem;border-radius:.6rem}.top nav{display:flex;gap:1.25rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:2rem}footer{padding-block:2rem}footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}@media(max-width:30rem){.top nav a:first-child{display:none}}
+:root{--oat:#E5DED2;--milk:#FBF7F4;--mocha:#685D54;--char:#232323;--amber:#FFBE5C;--focus:#685D54}body{font-family:Outfit,sans-serif;background:var(--oat);color:var(--char)}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:4rem;align-items:center;padding-block:3rem 5rem}h1{font-size:clamp(2.9rem,6.4vw,5rem);font-weight:300;letter-spacing:-.035em;line-height:1}.hero p{margin-top:1.5rem;font-size:1.2rem;max-width:38ch}
+.btn{background:var(--char);color:#fff;padding:.95rem 1.6rem;border-radius:2rem;text-decoration:none;font-weight:600}.btn:hover{background:var(--mocha)}
+.calc{background:var(--char);color:#fff;border-radius:1.5rem;padding:2rem}.calc h2{font-weight:400;font-size:1.6rem}.calc .hint{font-size:1rem;margin-top:.5rem;color:#d9d0c4}.row{display:grid;grid-template-columns:1fr 9rem;gap:1rem;align-items:center;margin-top:.8rem}.row input{width:100%;background:#3a3633;border:1px solid #8d8177;border-radius:.6rem;padding:.65rem .8rem;color:#fff;font-variant-numeric:tabular-nums}.row input[type=text]{background:none;border-color:transparent;padding-left:0}.row input[type=text]:hover{border-color:#8d8177}.calc :focus-visible{outline-color:var(--amber)}
+.out{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid #6b625b}.out ul{padding:0;list-style:none;font-size:1.25rem}.out li{padding-block:.25rem}.out strong{color:var(--amber);font-weight:600}
+.inside{background:var(--milk);padding-block:5rem}.inside h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:300;letter-spacing:-.02em}.rooms{display:grid;grid-template-columns:1.4fr 1fr 1fr;border:3px solid var(--char);margin-top:2.5rem}.rooms>div{padding:1.6rem;border:3px solid var(--char);margin:-1.5px}.rooms h3{font-weight:600;font-size:1.35rem;margin-bottom:.5rem}.wide{grid-column:span 2}
+.status{background:var(--mocha);color:#fff;padding-block:4rem;--focus:#fff}.status h2{font-size:2rem;font-weight:400}.status p{margin-top:1rem}
+@media(max-width:52rem){.hero,.rooms{grid-template-columns:1fr}.hero{padding-top:1.5rem;gap:2.5rem}.wide{grid-column:auto}.calc{padding:1.5rem}}</style>
+</head>
+<body>
+<header class="wrap top"><a class="brand" href="#main"><img src="icon.png" alt="">Flat Mates</a><nav><a href="#inside">What's inside</a><a href="https://github.com/krhrishabh14/FLATMAATES">Code on GitHub</a></nav></header>
+<main id="main"><section class="wrap hero"><div><h1>Share the flat, not the arguments</h1><p>Flat Mates is an Android app that keeps track of who paid, whose turn it is to clean and what's for dinner.</p><div class="actions"><a class="btn " href="mailto:hrishabh@quadengineers.online?subject=Early%20access%3A%20Flat%20Mates">Ask for early access</a></div></div>
+<form class="calc" onsubmit="return false"><h2>Who owes whom this month?</h2><p class="hint">Type what each person paid. You can change the names too.</p>
+<div class="row"><input type="text" value="Asha" aria-label="Name of flatmate 1" maxlength="20"><input type="number" min="0" step="1" value="6000" inputmode="numeric" aria-label="Amount paid by flatmate 1, in rupees"></div>
+<div class="row"><input type="text" value="Kabir" aria-label="Name of flatmate 2" maxlength="20"><input type="number" min="0" step="1" value="1500" inputmode="numeric" aria-label="Amount paid by flatmate 2, in rupees"></div>
+<div class="row"><input type="text" value="Meera" aria-label="Name of flatmate 3" maxlength="20"><input type="number" min="0" step="1" value="0" inputmode="numeric" aria-label="Amount paid by flatmate 3, in rupees"></div>
+<div class="out" role="status"><ul id="out"></ul></div></form></section>
+<section class="inside" id="inside"><div class="wrap"><h2>A room for everything you share</h2><div class="rooms">
+<div class="wide"><h3>Expenses</h3><p>Log what you buy, see each person's balance and settle up in as few payments as possible. Charts show where the money went over six months.</p></div>
+<div><h3>Bills</h3><p>Get reminders before rent, electricity and WiFi are due.</p></div>
+<div><h3>Kitchen</h3><p>Suggest meals for the week and vote on tonight's dinner.</p></div>
+<div><h3>Chores</h3><p>Assign jobs and earn karma points for finishing them.</p></div>
+<div><h3>Shopping</h3><p>Keep one list, and split the cost when something is bought.</p></div></div></div></section>
+<section class="status"><div class="wrap"><h2>Still being built</h2><p>Flat Mates isn't on Google Play yet, and the current version saves everything on one phone. Write to us to try an early version.</p></div></section></main>
+<footer><div class="wrap"><span>Flat Mates is part of <a href="https://quadengineers.online">Quad Engineers</a>, Prayagraj</span><a href="mailto:hrishabh@quadengineers.online">hrishabh@quadengineers.online</a></div></footer>
+<script>const rows=[...document.querySelectorAll('.row')],out=document.getElementById('out'),inr=n=>'₹'+n.toLocaleString('en-IN');
+function settle(){const p=rows.map(r=>{const[a,b]=r.querySelectorAll('input');return{n:a.value.trim()||'Someone',v:Math.max(0,Math.round(+b.value||0))}});const t=p.reduce((s,x)=>s+x.v,0),each=Math.floor(t/p.length);let extra=t-each*p.length;p.forEach(x=>{x.b=x.v-each});[...p].sort((a,b)=>b.v-a.v).forEach(x=>{if(extra>0){x.b--;extra--}});
+const pays=[];for(;;){const d=p.reduce((a,b)=>b.b<a.b?b:a),c=p.reduce((a,b)=>b.b>a.b?b:a);if(d.b>=0||c.b<=0)break;const m=Math.min(-d.b,c.b);d.b+=m;c.b-=m;pays.push([d.n,c.n,m])}
+out.replaceChildren(...(pays.length?pays.map(([a,b,m])=>{const li=document.createElement('li'),s=document.createElement('strong');s.textContent=inr(m);li.append(a+' pays '+b+' ',s);return li}):[Object.assign(document.createElement('li'),{textContent:"Everyone's settled up."})]))}
+rows.forEach(r=>r.addEventListener('input',settle));settle();</script>
+</body>
+</html>
