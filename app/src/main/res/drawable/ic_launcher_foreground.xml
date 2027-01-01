@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:width="108dp"
-        android:height="108dp"
-        android:drawable="@drawable/ic_flatmates_logo_vector"
-        android:gravity="center" />
-</layer-list>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Logo mark, kept inside the 66dp safe zone -->
+    <group
+        android:scaleX="0.25527"
+        android:scaleY="0.25527"
+        android:translateX="25.189"
+        android:translateY="23.127">
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M32.99 201.98V171.98Q32.99 152.93 46.46 139.45Q59.94 125.98 78.99 125.98Q98.04 125.98 111.52 139.45Q112.28 140.21 112.99 140.99Q113.71 140.21 114.46 139.45Q127.94 125.98 146.99 125.98Q166.04 125.98 179.52 139.45Q192.99 152.93 192.99 171.98V201.98H168.99V171.98Q168.99 162.87 162.55 156.43Q156.1 149.98 146.99 149.98Q137.88 149.98 131.43 156.43Q124.99 162.87 124.99 171.98V201.98H100.99V171.98Q100.99 162.87 94.55 156.43Q88.1 149.98 78.99 149.98Q69.88 149.98 63.43 156.43Q56.99 162.87 56.99 171.98V201.98ZM93.99 105.98C93.99 114.27 87.28 120.98 78.99 120.98C70.71 120.98 63.99 114.27 63.99 105.98C63.99 97.7 70.71 90.98 78.99 90.98C87.28 90.98 93.99 97.7 93.99 105.98ZM161.99 105.98C161.99 114.27 155.28 120.98 146.99 120.98C138.71 120.98 131.99 114.27 131.99 105.98C131.99 97.7 138.71 90.98 146.99 90.98C155.28 90.98 161.99 97.7 161.99 105.98Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M24.99 106.04V82.08L112.99 24L200.99 82.08V106.04L112.99 47.96L24.99 106.04Z" />
+    </group>
+</vector>
