@@ -9,11 +9,12 @@
 <meta property="og:description" content="An Android app for shared flats: split expenses, settle up, share chores, vote on dinner and track bills.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#E5DED2">
-<link rel="icon" href="icon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap">
-<style>*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{line-height:1.55;font-size:1.0625rem}img,svg{display:block;max-width:100%}a{color:inherit}button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.wrap{width:min(70rem,100% - 2.5rem);margin-inline:auto}h1,h2,h3{line-height:1.08;text-wrap:balance}p{max-width:62ch}.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.25rem}.brand{display:flex;align-items:center;gap:.65rem;font-weight:700;text-decoration:none}.brand svg,.brand img{width:2.5rem;height:2.5rem;border-radius:.6rem}.top nav{display:flex;gap:1.25rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:2rem}footer{padding-block:2rem}footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}@media(max-width:30rem){.top nav a:first-child{display:none}}
+<style>*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{line-height:1.55;font-size:1.0625rem}img,svg{display:block;max-width:100%}a{color:inherit}button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.wrap{width:min(70rem,100% - 2.5rem);margin-inline:auto}h1,h2,h3{line-height:1.08;text-wrap:balance}p{max-width:62ch}.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.25rem}.brand{display:flex;align-items:center;gap:.65rem;font-weight:700;text-decoration:none}.brand svg,.brand img{width:3rem;height:3rem}.top nav{display:flex;gap:1.25rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:2rem}footer{padding-block:2rem}footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}@media(max-width:30rem){.top nav a:first-child{display:none}}
 :root{--oat:#E5DED2;--milk:#FBF7F4;--mocha:#685D54;--char:#232323;--amber:#FFBE5C;--focus:#685D54}body{font-family:Outfit,sans-serif;background:var(--oat);color:var(--char)}
 .hero{display:grid;grid-template-columns:1fr 1.05fr;gap:4rem;align-items:center;padding-block:3rem 5rem}h1{font-size:clamp(2.9rem,6.4vw,5rem);font-weight:300;letter-spacing:-.035em;line-height:1}.hero p{margin-top:1.5rem;font-size:1.2rem;max-width:38ch}
 .btn{background:var(--char);color:#fff;padding:.95rem 1.6rem;border-radius:2rem;text-decoration:none;font-weight:600}.btn:hover{background:var(--mocha)}
@@ -24,7 +25,7 @@
 @media(max-width:52rem){.hero,.rooms{grid-template-columns:1fr}.hero{padding-top:1.5rem;gap:2.5rem}.wide{grid-column:auto}.calc{padding:1.5rem}}</style>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="#main"><img src="icon.png" alt="">Flat Mates</a><nav><a href="#inside">What's inside</a><a href="https://github.com/krhrishabh14/FLATMAATES">Code on GitHub</a></nav></header>
+<header class="wrap top"><a class="brand" href="#main"><img src="logo.svg" alt="">Flat Mates</a><nav><a href="#inside">What's inside</a><a href="https://github.com/krhrishabh14/FLATMAATES">Code on GitHub</a></nav></header>
 <main id="main"><section class="wrap hero"><div><h1>Share the flat, not the arguments</h1><p>Flat Mates is an Android app that keeps track of who paid, whose turn it is to clean and what's for dinner.</p><div class="actions"><a class="btn " href="mailto:hrishabh@quadengineers.online?subject=Early%20access%3A%20Flat%20Mates">Ask for early access</a></div></div>
 <form class="calc" onsubmit="return false"><h2>Who owes whom this month?</h2><p class="hint">Type what each person paid. You can change the names too.</p>
 <div class="row"><input type="text" value="Asha" aria-label="Name of flatmate 1" maxlength="20"><input type="number" min="0" step="1" value="6000" inputmode="numeric" aria-label="Amount paid by flatmate 1, in rupees"></div>
